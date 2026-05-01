@@ -4,6 +4,12 @@ A Knowledge-Based AI Agent that solves the classic Wumpus World environment usin
 
 ---
 
+## 🌐 Live Demo
+
+[👉 View Live Project](https://wumpus-world-sigma.vercel.app/)
+
+---
+
 ## ✨ Features
 
 - Dynamic grid generation (3×3 to 8×8)
@@ -105,7 +111,7 @@ npm run dev
 npm run build
 ```
 
-### Preview build
+### Preview production build
 
 ```bash
 npm run preview
@@ -145,4 +151,3 @@ To simulate an AI agent capable of:
 * Building and updating a knowledge base
 * Inferring hidden hazards
 * Making safe decisions using symbolic AI techniques
-
