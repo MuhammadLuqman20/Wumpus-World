@@ -1,92 +1,109 @@
+Got it — here’s a **pre-deployment README.md** (clean, no live link yet, no Vercel section, ready to update later):
+
+---
+
+````md id="predeploy01"
 # Wumpus World Agent 🤖
 
-A **Knowledge-Based AI Agent** that navigates the classic Wumpus World environment using **Propositional Logic** and **Resolution Refutation**. Built as a fully interactive web application with real-time visualization.
+A Knowledge-Based AI Agent that solves the classic Wumpus World environment using Propositional Logic and Resolution Refutation. The project demonstrates intelligent decision-making in a partially observable world using symbolic AI techniques.
 
 ---
 
-## Live Demo
-> Deploy link goes here after Vercel deployment
+## ✨ Features
+
+- Dynamic grid generation (3×3 to 8×8)
+- Random placement of Wumpus, Pits, and Gold
+- Knowledge Base using Propositional Logic (CNF format)
+- Resolution Refutation for logical inference
+- Real-time AI decision visualization
+- Step-by-step and auto-run simulation modes
+- Color-coded grid:
+  - Safe cells
+  - Unknown cells
+  - Dangerous cells
+  - Agent position
+- Debug mode to reveal full environment
 
 ---
 
-## Features
+## 🧠 How It Works
 
-- **Dynamic Grid Sizing** — Configure rows × columns at runtime (3×3 up to 8×8)
-- **Random Hazard Placement** — Pits, a Wumpus, and Gold are randomly placed each episode
-- **Propositional Logic KB** — Agent maintains a full Knowledge Base with CNF clauses
-- **Resolution Refutation** — Automated inference engine proves cell safety before moving
-- **Real-Time Metrics Dashboard** — Tracks inference steps, KB size, steps taken, percepts
-- **Grid Visualization** — Color-coded cells: Safe (green), Unknown (gray), Danger (red), Agent (blue)
-- **Step / Auto-Run modes** — Step through manually or let the agent run autonomously
-- **Reveal Map** — Toggle to expose hidden hazards for debugging
+### Percepts
+The agent receives percepts when entering a cell:
+
+- Breeze → At least one adjacent pit exists  
+- Stench → Wumpus is nearby  
+- Glitter → Gold is in the current cell  
 
 ---
-
-## How It Works
-
-### Percept Generation
-When the agent visits a cell, it receives:
-- **Breeze** → at least one adjacent Pit
-- **Stench** → Wumpus is adjacent
-- **Glitter** → Gold is in this cell
 
 ### Knowledge Base (KB)
-The KB stores two types of knowledge:
-1. **Facts** (unit clauses): `NOPIT_2_1`, `SAFE_3_3`, `BREEZE_1_2`, etc.
-2. **Disjunctive Clauses** (CNF): `[PIT_2_1 ∨ PIT_1_2]` from a Breeze percept
 
-**TELL operation** — When `¬Breeze` at `(r,c)`, the agent tells:
-```
-NOPIT(r', c') for all neighbors (r', c')
-SAFE(r', c') for all neighbors
-```
+The agent maintains a logical knowledge base:
 
-When `Breeze` at `(r,c)`:
-```
-CNF clause: PIT(n1) ∨ PIT(n2) ∨ … (at least one neighbor has a pit)
-```
+- **Facts**
+  - SAFE(x, y)
+  - NOPIT(x, y)
+  - NOWUMPUS(x, y)
 
-### Resolution Refutation
-Before moving to `(r,c)`, the agent **ASKs** the KB: `⊢ SAFE(r,c)`
-
-Algorithm:
-1. Check direct facts: `NOPIT` ∧ `NOWUMPUS` → **SAFE**
-2. Check confirmed dangers: `PIT` ∨ `WUMPUS` → **DANGER**
-3. Resolution step: if cell appears in a pit clause, check if all other literals are disproved — if yes, cell **must** be the pit
-4. If cell appears in risky clauses → **UNKNOWN_RISKY**
-5. Otherwise → **UNKNOWN**
-
-### Move Strategy
-1. Safe unvisited **neighbor** cells (highest priority)
-2. Safe unvisited cells anywhere on grid
-3. Unknown-risky neighbor (last resort when no safe moves exist)
+- **Rules (CNF Clauses)**
+  - Breeze implies at least one adjacent pit:
+    ```
+    PIT(n1) ∨ PIT(n2) ∨ ...
+    ```
+  - No Breeze implies all neighbors are safe:
+    ```
+    NOPIT(n1), NOPIT(n2), ...
+    ```
 
 ---
 
-## Project Structure
+### Inference Mechanism
 
-```
+Before moving to a cell (x, y), the agent checks:
+
+- If SAFE(x, y) is provable → move
+- If PIT or WUMPUS is provable → avoid
+- Otherwise:
+  - Apply resolution refutation on CNF clauses
+  - Classify as UNKNOWN or UNKNOWN_RISKY
+
+---
+
+### Movement Strategy
+
+1. Prioritize safe unvisited cells  
+2. Explore remaining safe cells  
+3. If no safe move exists, cautiously explore unknown cells  
+
+---
+
+## 📁 Project Structure
+
+````
+
 wumpus-world/
 ├── src/
-│   ├── App.jsx        # Main component + KnowledgeBase class + grid logic
-│   ├── App.css        # Dark terminal theme
+│   ├── App.jsx        # Main AI logic + Knowledge Base
+│   ├── App.css        # UI styling (dark theme)
 │   ├── main.jsx       # React entry point
-│   └── index.css      # Global reset
+│   └── index.css      # Global styles
 ├── index.html
 ├── package.json
 ├── vite.config.js
 └── README.md
-```
+
+````
 
 ---
 
-## Local Development
+## 💻 Local Setup
 
 ```bash
 # Install dependencies
 npm install
 
-# Start development server
+# Run development server
 npm run dev
 
 # Build for production
@@ -94,55 +111,42 @@ npm run build
 
 # Preview production build
 npm run preview
+````
+
+---
+
+## 🛠️ Tech Stack
+
+* React 18
+* Vite
+* JavaScript (ES6+)
+* CSS3
+
+---
+
+## 📚 Academic Context
+
+Based on:
+
+**Artificial Intelligence: A Modern Approach (Russell & Norvig)**
+
+Key concepts implemented:
+
+* Knowledge-Based Agents
+* Propositional Logic
+* Partial Observability
+* Resolution Refutation
+
+---
+
+## 🎯 Objective
+
+To simulate an AI agent capable of:
+
+* Logical reasoning in uncertain environments
+* Building and updating a knowledge base
+* Inferring hidden hazards
+* Making safe decisions using symbolic AI techniques
+
 ```
 
----
-
-## Deploying to Vercel
-
-```bash
-# Install Vercel CLI
-npm install -g vercel
-
-# Login
-vercel login
-
-# Deploy (from project root)
-vercel
-
-# Follow the prompts:
-# - Set up and deploy? Yes
-# - Which scope? (your account)
-# - Link to existing project? No
-# - Project name: wumpus-world-agent
-# - Directory: ./
-# - Override settings? No
-
-# Your live URL will be shown after deployment
-```
-
----
-
-## Propositional Logic Reference
-
-| Percept       | KB Update (CNF)                                          |
-|---------------|----------------------------------------------------------|
-| ¬Breeze at (r,c) | ∀ neighbor (n): `NOPIT_n`, `SAFE_n`                |
-| Breeze at (r,c)  | `PIT_n1 ∨ PIT_n2 ∨ …` (disjunctive clause)         |
-| ¬Stench at (r,c) | ∀ neighbor (n): `NOWUMPUS_n`, optionally `SAFE_n`  |
-| Stench at (r,c)  | `WUMPUS_n1 ∨ WUMPUS_n2 ∨ …`                        |
-
----
-
-## Tech Stack
-
-- **React 18** — UI framework
-- **Vite** — Build tool
-- **Vanilla CSS** — Styling (no UI library dependencies)
-- **Vercel** — Deployment
-
----
-
-## Academic Context
-
-This project implements core concepts from *Artificial Intelligence: A Modern Approach* (Russell & Norvig), Chapter 7: Logical Agents. The Wumpus World is the canonical benchmark for demonstrating propositional logic reasoning in partially observable environments.
