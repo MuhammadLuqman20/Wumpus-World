@@ -1,8 +1,3 @@
-Got it — here’s a **pre-deployment README.md** (clean, no live link yet, no Vercel section, ready to update later):
-
----
-
-````md id="predeploy01"
 # Wumpus World Agent 🤖
 
 A Knowledge-Based AI Agent that solves the classic Wumpus World environment using Propositional Logic and Resolution Refutation. The project demonstrates intelligent decision-making in a partially observable world using symbolic AI techniques.
@@ -47,11 +42,11 @@ The agent maintains a logical knowledge base:
   - NOWUMPUS(x, y)
 
 - **Rules (CNF Clauses)**
-  - Breeze implies at least one adjacent pit:
+  - Breeze ⇒ at least one adjacent pit:
     ```
     PIT(n1) ∨ PIT(n2) ∨ ...
     ```
-  - No Breeze implies all neighbors are safe:
+  - No Breeze ⇒ all neighbors are safe:
     ```
     NOPIT(n1), NOPIT(n2), ...
     ```
@@ -62,8 +57,8 @@ The agent maintains a logical knowledge base:
 
 Before moving to a cell (x, y), the agent checks:
 
-- If SAFE(x, y) is provable → move
-- If PIT or WUMPUS is provable → avoid
+- If SAFE(x, y) is provable → move  
+- If PIT or WUMPUS is provable → avoid  
 - Otherwise:
   - Apply resolution refutation on CNF clauses
   - Classify as UNKNOWN or UNKNOWN_RISKY
@@ -84,10 +79,10 @@ Before moving to a cell (x, y), the agent checks:
 
 wumpus-world/
 ├── src/
-│   ├── App.jsx        # Main AI logic + Knowledge Base
-│   ├── App.css        # UI styling (dark theme)
-│   ├── main.jsx       # React entry point
-│   └── index.css      # Global styles
+│   ├── App.jsx
+│   ├── App.css
+│   ├── main.jsx
+│   └── index.css
 ├── index.html
 ├── package.json
 ├── vite.config.js
@@ -100,18 +95,21 @@ wumpus-world/
 ## 💻 Local Setup
 
 ```bash
-# Install dependencies
 npm install
-
-# Run development server
 npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
 ````
+
+### Build for production
+
+```bash
+npm run build
+```
+
+### Preview build
+
+```bash
+npm run preview
+```
 
 ---
 
@@ -130,7 +128,7 @@ Based on:
 
 **Artificial Intelligence: A Modern Approach (Russell & Norvig)**
 
-Key concepts implemented:
+Key concepts:
 
 * Knowledge-Based Agents
 * Propositional Logic
@@ -148,5 +146,6 @@ To simulate an AI agent capable of:
 * Inferring hidden hazards
 * Making safe decisions using symbolic AI techniques
 
-```
+````
+
 
