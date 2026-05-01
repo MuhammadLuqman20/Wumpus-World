@@ -1,0 +1,364 @@
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+  font-family: "Courier New", monospace;
+  background: #0a0a0f;
+  color: #e0e0e0;
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* =========================
+   MAIN APP
+========================= */
+.app {
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+  text-align: center;
+}
+
+header h1 {
+  color: #00ff88;
+  font-size: 22px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+header p {
+  color: #777;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* =========================
+   COMMON PANELS
+========================= */
+.panel,
+.setup-panel,
+.grid-area {
+  background: #111117;
+  border: 1px solid #222230;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+/* =========================
+   SETUP PANEL
+========================= */
+.setup-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+}
+
+.setup-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #999;
+}
+
+input {
+  background: #1a1a22;
+  border: 1px solid #222230;
+  color: white;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-family: "Courier New", monospace;
+}
+
+input:focus {
+  outline: 1px solid #00ff88;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn {
+  border: none;
+  border-radius: 4px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: #00ff88;
+  color: black;
+  font-weight: bold;
+}
+
+.primary:hover {
+  background: #00cc66;
+}
+
+.secondary {
+  background: #1a1a22;
+  color: #aaa;
+  border: 1px solid #222230;
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 14px;
+}
+
+@media (max-width: 768px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   GRID AREA
+========================= */
+.grid-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.controls,
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.grid {
+  display: grid;
+  gap: 5px;
+}
+
+/* =========================
+   CELLS
+========================= */
+.cell {
+  min-width: 52px;
+  min-height: 52px;
+  border: 1px solid #222230;
+  border-radius: 6px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 4px;
+}
+
+/* Better clear representation */
+.agent {
+  background: #0a1f35;
+  border: 2px solid #4488ff;
+}
+
+.safe {
+  background: #0d2b18;
+  border: 2px solid #00aa55;
+}
+
+.visited {
+  background: #14331d;
+  border: 2px solid #00ff88;
+}
+
+.unknown {
+  background: #1a1a22;
+  border: 1px solid #444;
+}
+
+.danger {
+  background: #2a0a0a;
+  border: 2px solid #ff4444;
+}
+
+.gold-cell {
+  background: #2a2105;
+  border: 2px solid #ffcc00;
+}
+
+/* =========================
+   ICON + DOTS
+========================= */
+.icon {
+  font-size: 20px;
+  margin-bottom: 4px; /* more spacing */
+}
+
+.coord {
+  font-size: 9px;
+  color: #666;
+  margin-top: 3px;
+}
+
+/* bigger dots */
+.dots {
+  display: flex;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot.blue {
+  background: #4488ff;
+}
+
+.dot.purple {
+  background: #aa44ff;
+}
+
+.dot.gold {
+  background: #ffcc00;
+}
+
+/* =========================
+   LEGEND
+========================= */
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #aaa;
+}
+
+.swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.panel h3 {
+  font-size: 11px;
+  color: #999;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #222230;
+  padding-bottom: 6px;
+}
+
+/* =========================
+   METRICS
+========================= */
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px solid #1b1b25;
+}
+
+.m-label {
+  font-size: 12px;
+  color: #888;
+}
+
+.m-value {
+  font-size: 13px;
+  color: #00ff88;
+  font-weight: bold;
+}
+
+/* =========================
+   BADGES
+========================= */
+.badge {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.breeze {
+  border: 1px solid #4488ff;
+  color: #4488ff;
+}
+
+.stench {
+  border: 1px solid #aa44ff;
+  color: #aa44ff;
+}
+
+.glitter {
+  border: 1px solid #ffcc00;
+  color: #ffcc00;
+}
+
+.clear {
+  border: 1px solid #00ff88;
+  color: #00ff88;
+}
+
+/* =========================
+   LOG + KB
+========================= */
+.log,
+.kb {
+  max-height: 180px;
+  overflow-y: auto;
+  font-size: 11px;
+}
+
+.log-entry,
+.kb-entry {
+  padding: 3px 0;
+  border-bottom: 1px solid #1b1b25;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+}
