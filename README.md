@@ -146,6 +146,3 @@ To simulate an AI agent capable of:
 * Inferring hidden hazards
 * Making safe decisions using symbolic AI techniques
 
-````
-
-
